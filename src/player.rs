@@ -11,11 +11,24 @@ pub fn plugin(app: &mut App) {
 #[derive(Component)]
 pub struct Player;
 
+#[derive(Component)]
+pub enum PlayerStatus {
+    Idle,
+    InSquare(Square),
+}
+
+pub enum Square {
+    A,
+    B,
+    C,
+    D,
+}
+
 fn spawn_human_players(mut cmd: Commands) {
-    cmd.spawn((Human, Player));
+    cmd.spawn((Human, Player, PlayerStatus::Idle));
 }
 fn spawn_bot_players(mut cmd: Commands) {
     for i in 0..NUM_OF_BOTS {
-        cmd.spawn((Bot(i), Player));
+        cmd.spawn((Bot(i), Player, PlayerStatus::Idle));
     }
 }
